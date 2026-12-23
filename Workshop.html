@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which ad earns a second week? | Somya Mittal</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#fcf8ef;color:#271d19;font:17px/1.5 system-ui,sans-serif;width:min(94%,970px);padding:26px 8px 42px}
+a,em{color:#982918}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:12px 0;border-bottom:1px solid #bda99e}
+h1,h2{font:normal clamp(42px,6.3vw,76px)/1 Georgia;letter-spacing:-.045em;margin:36px 0 16px}h2{font-size:32px;margin:0}p{margin:12px 0;max-width:73ch}.ads,.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:30px 0}
+article{border-top:2px solid #a03828;padding-top:12px}article p{font:24px/1.28 Georgia;margin:10px 0}b{color:#922819}.grid{grid-template-columns:1.35fr 1fr;align-items:start}aside{background:#273e36;color:white;padding:26px}aside b{color:#ffd6b7}aside small{color:#e9e6d6}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:7px 0;border-bottom:1px solid #cebfb4}th:first-child,td:first-child{text-align:left;width:46%}input{font:inherit;color:inherit;text-align:right;width:92%;padding:4px 6px;background:#fffdf9;border:1px solid #c9b9a3;border-radius:4px}button{font:inherit;background:none;border:none;color:#952e1d;text-decoration:underline;cursor:pointer}strong{font:36px/1.16 Georgia;display:block;margin:8px 0 18px}meter{accent-color:#eaa27b}i{display:block;height:8px;background:#ebbc91;margin:6px 0 14px}small,footer,header{font-size:15px}footer{margin-top:36px;border-top:1px solid #bda99e;border-bottom:0}
+@media(max-width:750px){.grid,.ads{grid-template-columns:1fr;gap:16px}body{font-size:16px}header{gap:4px}aside{padding:20px}.bar h2{font-size:27px}button{padding:0}article p{font-size:21px}}
+</style>
+<header><span>Somya Mittal</span><b>Practice campaign with fictional data</b></header>
+<h1>Which ad earns <em>a second week?</em></h1>
+<p>A Delhi makeup studio has two Saturdays to fill. It wants enquiries for a ₹1,500 workshop. A qualified lead is someone who confirms the fee and can attend in person on either date. A booking requires payment.</p>
+<div class="ads"><article><b>Ad A &nbsp; / &nbsp; The everyday problem</b><p>“Your foundation looked right in the shop. Then you stepped outside.”</p>Bring your bottle to our Delhi workshop. We’ll check the match in daylight and show you what to try next. ₹1,500. See Saturday dates.</article>
+<article><b>Ad B &nbsp; / &nbsp; The local invitation</b><p>“Delhi, got a free Saturday and a drawer full of almost-right shades?”</p>Bring two shades to our ₹1,500 workshop. Practise matching them at the window with a makeup artist. See Saturday dates.</article></div>
+<div class="bar"><h2>Week one</h2><button onclick="resetDemo()">Reset figures</button></div>
+<p>Change any figure to see how the recommendation moves. Each person counts once, under the ad they clicked first.</p>
+<div class="grid"><table aria-label="Weekly results"><thead><tr><th>Measure</th><th>Ad A</th><th>Ad B</th></tr></thead><tbody></tbody></table><aside aria-live="polite"></aside></div>
+<h2>What I’d check before spending more</h2>
+<p>Give each ad its own tracking link. Keep the audience, booking page and run dates the same. Match the enquiry list to paid seats a week later, removing duplicates. If a cheaper lead rarely turns into a booking, I’d change the decision.</p>
+<p>For the next test I’d keep the photograph and caption identical and change just the opening line. These two ads use different copy throughout, so the first week can’t tell us which line made the difference.</p>
+<footer><a href="https://arushmittal.github.io/somya-mittal-portfolio/">Somya’s portfolio</a><a href="mailto:somyamittal0102@gmail.com">somyamittal0102@gmail.com</a></footer>
+<script>
+const names=['Spend (₹)','Impressions','Clicks','Enquiries','Qualified leads','Click rate','Cost per enquiry','Cost per qualified lead'],init=[[2400,24000,600,48,8],[2400,20000,320,32,16]],out=document.querySelector('aside'),table=document.querySelector('tbody');
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+function resetDemo(){table.innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td>'+[0,1].map(j=>'<td>'+(i<5?'<input aria-label="Ad '+('AB'[j])+' '+n+'" id="x'+j+i+'" type=number min=0 max=99999999 step=1 value='+init[j][i]+'>':'<span id="x'+j+i+'"></span>')+'</td>').join('')+'</tr>').join('');calc()}
+function calc(){
+ const get=(j,i)=>document.getElementById('x'+j+i),v=[0,1].map(j=>init[j].map((_,i)=>get(j,i).valueAsNumber))
+ table.querySelectorAll('span').forEach(s=>s.textContent='—')
+ if(v.some(([s,m,c,e,q])=>[s,m,c,e,q].some(x=>!Number.isInteger(x)||x<0||x>99999999)||q>e||e>c||c>m)){out.textContent='Use whole numbers from 0 to 99,999,999. In this exercise, each step can only have as many people as the previous step. Check clicks, enquiries and qualified leads.';return}
+ const costs=v.map(([s,m,c,e,q],j)=>{get(j,5).textContent=m?(100*c/m).toFixed(2)+'%':'—';get(j,6).textContent=e?money(s/e):'—';get(j,7).textContent=q?money(s/q):'—';return q?s/q:null})
+ if(costs.includes(null)||v.some(x=>!x[0])){out.textContent='I’d check spend and wait for both ads to bring in qualified leads before picking one. A dash means the rate can’t be calculated.';return}
+ const k=costs[0]<costs[1]?0:1,other=1-k,split=costs[k]/costs[other],even=split>.95
+ out.innerHTML='<b>Cost per qualified lead</b><strong>'+(even?'Keep the split even.':'Test Ad '+('AB'[k])+' again.')+'</strong>'+costs.map((n,j)=>'Ad '+('AB'[j])+' &nbsp; '+money(n)+'<i style="width:'+n/Math.max(...costs)*100+'%"></i>').join('')+'<p>'+(even?'The costs are within 5% of each other. I’d wait for paid bookings to separate them.':'Ad '+('AB'[k])+' costs '+((1-split)*100).toFixed(0)+'% less per qualified lead. '+(v[k][2]/v[k][1]<v[other][2]/v[other][1]?'The other ad gets a higher click rate, but we need people who can attend. ':'')+'I’d keep a small comparison running until we see paid seats.')+'</p><small>The 5% margin is a planning choice for this exercise. Small samples can change quickly.</small>'
+}table.oninput=calc;resetDemo()
+</script></html>
